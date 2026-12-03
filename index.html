@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yu Yishan’s data science portfolio, with an Ames housing team case study and an Iris exploratory analysis.">
+  <meta name="color-scheme" content="light">
+  <title>Yu Yishan | Data Science Portfolio</title>
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="signature" href="#top">Yu Yishan</a>
+      <nav aria-label="Portfolio">
+        <a href="#project">Project</a><a href="#visualizations">Visualizations</a>
+        <a href="#contributions">Contributions</a><a href="#materials">Materials</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section id="top" class="hero shell" aria-labelledby="hero-heading">
+      <div>
+        <p class="eyebrow">University of Macau</p>
+        <h1 id="hero-heading">Yu Yishan</h1>
+        <p class="degree">Master of Data Science <span>·</span> Marketing Analytics</p>
+        <p class="intro">I’m interested in how data analysis and visual evidence can support a decision. My coursework spans Python, exploratory analysis and data visualization. This portfolio brings together an individual Iris analysis and my work as a scribe on an Ames housing team project.</p>
+        <div class="actions"><a class="button" href="#project">Explore the Ames project</a><a class="text-link" href="https://github.com/mc65661/data-science-project">Project repository <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <aside class="feature" aria-label="Featured project">
+        <p class="eyebrow">Featured semester project · Team 04</p>
+        <h2>Predicting house prices in Ames, Iowa</h2>
+        <p>Comparing regression models on the same five folds of historical sale records.</p>
+        <dl class="feature-numbers"><div><dt>1,460</dt><dd>labelled sales</dd></div><div><dt>79</dt><dd>original predictors</dd></div></dl>
+      </aside>
+    </section>
+
+    <section class="skills-band" aria-labelledby="skills-heading">
+      <div class="shell skills-inner"><h2 id="skills-heading">Skills used in coursework</h2>
+        <ul aria-label="Tools and methods"><li>Python</li><li>pandas</li><li>Jupyter</li><li>Matplotlib</li><li>Exploratory analysis</li><li>GitHub</li></ul>
+      </div>
+    </section>
+
+    <section id="project" class="section shell" aria-labelledby="project-heading">
+      <div class="section-heading"><p class="eyebrow">CISC7204 · Class E · Team 04</p><h2 id="project-heading">LightGBM-Based House Price Prediction in Ames, Iowa</h2></div>
+      <div class="columns">
+        <div>
+          <h3>Research question</h3>
+          <p>How does a refined LightGBM model compare with regression baselines evaluated on the same folds, and which price groups have the largest errors?</p>
+          <h3>Data and objectives</h3>
+          <p>The Kaggle competition uses sales from 2006–2010. The archive has 1,460 labelled training rows, 1,459 unlabelled prediction rows and 79 original predictors. The team compared models, inspected price-group errors and used TreeSHAP to explain how the selected model makes predictions.</p>
+        </div>
+        <div>
+          <h3>From raw records to evaluation</h3>
+          <ol class="steps">
+            <li>Use <code>log1p(SalePrice)</code> and build housing features that combine quality, size and other attributes.</li>
+            <li>Fit preprocessing within each fold. Keep development diagnostics distinct from the five-fold comparison on all labelled rows.</li>
+            <li>Select the rich-feature LightGBM configuration with native categories and extra trees. Refit on all labelled rows to generate test predictions.</li>
+          </ol>
+        </div>
+      </div>
+      <dl class="metrics" aria-label="Archived selection results">
+        <div><dt>0.12473</dt><dd>Mean five-fold log RMSE</dd></div>
+        <div><dt>0.12568</dt><dd>Pooled out-of-fold log RMSE</dd></div>
+        <div><dt>7.97%</dt><dd>Lower mean error than the ordinal LightGBM baseline</dd></div>
+      </dl>
+      <p class="scope">The selected model’s mean fold error was 10.49% lower than linear regression’s. These scores informed model selection. Independent evaluation and a verified Kaggle leaderboard score remain open. Historical records from one city limit generalization.</p>
+      <a class="text-link" href="https://github.com/mc65661/data-science-project/tree/main/ames-housing">Read the methods and reproducibility guide <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section id="visualizations" class="section visual-band" aria-labelledby="visual-heading">
+      <div class="shell">
+        <div class="section-heading"><p class="eyebrow">Archived team results</p><h2 id="visual-heading">What the charts tell us</h2><p>The original notebook figures use consistent model labels and clear units. Each caption describes the result and the scope of the data behind it.</p></div>
+        <div class="chart-grid">
+          <figure class="chart">
+            <h3>SalePrice Distribution</h3>
+            <a href="assets/eda_02_target_distribution.png" aria-label="Open the full-size SalePrice Distribution chart"><img src="assets/eda_02_target_distribution.png" width="1775" height="575" alt="Two histograms show a long upper tail on the original dollar scale and a more symmetric shape on the log1p scale." loading="lazy"></a>
+            <figcaption><p>The same 1,460 sales appear on both panels. Skewness fell from 1.883 to 0.121 on the log scale. Clear axis units and consistent counts make the effect of the transformation visible.</p><p class="source">Source · Notebook 01, exploratory target distribution.</p></figcaption>
+          </figure>
+          <figure class="chart">
+            <h3>OOF Error by Actual Price Quartile</h3>
+            <a href="assets/lgbm_09_price_group_errors.png" aria-label="Open the full-size quartile error chart"><img src="assets/lgbm_09_price_group_errors.png" width="1926" height="650" alt="Grouped bars compare baseline and selected LightGBM. The highest price quartile has the largest dollar MAE and the lowest quartile has the largest log RMSE." loading="lazy"></a>
+            <figcaption><p>The most expensive quartile had the largest dollar MAE, about $24,995. The least expensive had the largest log RMSE, 0.15754. Separate panels keep the units distinct. This diagnostic uses 1,168 development rows.</p><p class="source">Source · Notebook 02, development OOF diagnostics.</p></figcaption>
+          </figure>
+          <figure class="chart">
+            <h3>Full Data Five Fold Model Audit</h3>
+            <a href="assets/lgbm_16_full_data_audit.png" aria-label="Open the full-size five-fold model audit"><img src="assets/lgbm_16_full_data_audit.png" width="2224" height="875" alt="Mean log RMSE with fold standard deviation on the left, and three models’ scores on identical individual folds on the right." loading="lazy"></a>
+            <figcaption><p>The selected LightGBM configuration achieved a fold mean of 0.12473. The error bars show fold standard deviation. The right panel reveals variation across matched folds, which helps put the mean comparison in context.</p><p class="source">Source · Notebook 02, full-data model-selection audit.</p></figcaption>
+          </figure>
+          <figure class="chart">
+            <h3>TreeSHAP Feature Contributions</h3>
+            <a href="assets/lgbm_21_final_treeshap_summary.png" aria-label="Open the full-size TreeSHAP summary"><img src="assets/lgbm_21_final_treeshap_summary.png" width="2225" height="1025" alt="Feature importance bars and anonymous signed contribution points in log-price units. QualityTotalSF ranks highest by mean absolute contribution." loading="lazy"></a>
+            <figcaption><p><code>QualityTotalSF</code> ranked first by mean absolute contribution among the first 300 unlabelled test records. The bars show magnitude and the dots show direction. The explanations describe fitted predictions, and causal effects are outside the analysis.</p><p class="source">Source · Notebook 02, final-model TreeSHAP.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="contributions" class="section shell" aria-labelledby="contribution-heading">
+      <div class="section-heading"><p class="eyebrow">Team Scribe</p><h2 id="contribution-heading">My individual contributions</h2></div>
+      <div class="contribution-grid">
+        <article><h3>Meeting documentation</h3><p>I prepared the first meeting minutes, recording the team’s decisions, owners and deadlines so they were available after the meeting.</p></article>
+        <article><h3>References and versions</h3><p>I compiled the APA references and maintained the shared folder and version record. That helped connect the project plan to the figures, notebooks and draft materials it referenced.</p></article>
+        <article><h3>Presentation preparation</h3><p>I prepared the closing section on deliverables, the division of work, what we learned and what was still in progress.</p></article>
+      </div>
+      <p class="scope">The modelling notebooks and research results were produced by the team. My work focused on recording decisions, organizing references and communicating the project’s evidence and status.</p>
+      <a class="text-link" href="https://github.com/mc65661/data-science-project/blob/main/ames-housing/CONTRIBUTIONS.md">Read the contribution note <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section id="materials" class="section material-band" aria-labelledby="material-heading">
+      <div class="shell columns">
+        <div><div class="section-heading"><p class="eyebrow">Semester project materials</p><h2 id="material-heading">Review the work</h2></div>
+          <p>The materials index lists the proposal, work plans, minutes, introductory video, technical work, final archive, report and slides, alongside the team and individual video items. Team records with course information are kept in the course copy for instructor review. The team repository and demo links will be added when available.</p>
+        </div>
+        <div class="material-links">
+          <a href="https://github.com/mc65661/data-science-project/blob/main/ames-housing/MATERIALS.md"><span>Full project materials index<small>Planning, technical files and final deliverables</small></span><b aria-hidden="true">↗</b></a>
+          <a href="https://github.com/mc65661/data-science-project/tree/main/ames-housing"><span>Notebooks, Codebook and README<small>Dataset instructions, methods and visual design analysis</small></span><b aria-hidden="true">↗</b></a>
+          <a href="https://github.com/mc65661/data-science-project/blob/main/ames-housing/results/full_cv_final_model_comparison.csv"><span>Five-fold evaluation results<small>24 archived model configurations</small></span><b aria-hidden="true">↗</b></a>
+          <a href="https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data?select=train.csv"><span>Official Ames data files<small>Kaggle sign-in and competition rules apply</small></span><b aria-hidden="true">↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning" class="section shell columns" aria-label="Learning and earlier work">
+      <div><h2>Learning and next steps</h2><p>Keeping the sample, metric unit and output version together makes a result easier for someone else to check. My next step is to build a figure-to-notebook checklist that records the source cell, evaluation split and interpretation for each chart. A temporal validation would also help examine whether the model ranking holds on later sales.</p></div>
+      <div id="iris"><h2>Earlier individual project</h2><h3>Iris Petal Measurements</h3><p>An exploratory analysis of petal length and width across three species. The box plot and scatter plot show clear separation for setosa and some overlap for the other two species.</p><figure><img src="petal_length_boxplot.png" width="630" height="454" alt="Box plots show markedly shorter petals for setosa and some overlap between versicolor and virginica." loading="lazy"><figcaption>Petal length across the three Iris species.</figcaption></figure><a class="text-link" href="https://github.com/mc65661/data-science-project/blob/main/IRIS.md">Open the Iris analysis <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+  <footer class="shell site-footer"><p>Yu Yishan · University of Macau</p><p>AI assistance was used for organizing materials, editing English text and implementing the portfolio. The research figures and scores come from the team’s archived analysis.</p></footer>
+</body>
+</html>

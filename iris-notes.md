@@ -1,7 +1,7 @@
 # YU YISHAN — Data Science Portfolio
 
 ## About Me
-I am a student at the University of Macau (Student ID: MC656619). This portfolio showcases my data analysis work, including data exploration, visualization, and interpretation of results. 
+I am a student at the University of Macau. This portfolio showcases my data analysis work, including data exploration, visualization, and interpretation of results.
 
 ## Technical Skills
 - **Languages:** Python
