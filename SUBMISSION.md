@@ -29,6 +29,8 @@ A classmate told me that the portfolio content needed better organization. In re
 
 The [project README](https://github.com/mc65661/data-science-project/blob/main/ames-housing/README.md) covers the research question, source permissions, methods, findings, limitations and run instructions. The [figure evidence map](https://github.com/mc65661/data-science-project/blob/main/ames-housing/results/README.md#figure-to-notebook-evidence-map) connects the four portfolio charts with their notebook sections, samples and units.
 
+The [public site verification record](README.md#public-site-verification) documents the successful Pages deployment, desktop and mobile checks, and image, navigation and publication-scope checks.
+
 The current public copy excludes raw competition inputs, the original data dictionary, individual-record predictions and errors, private course records, student IDs and team photographs. The team's archived research outputs are attributed to Team 04. AI assistance was used for documentation, English editing, the assembly of course materials and the website.
 
 This record collects the two URLs, reflection and feedback evidence for course review; it is not a record of submission to Moodle.
